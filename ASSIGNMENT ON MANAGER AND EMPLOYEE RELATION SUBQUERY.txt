@@ -1,0 +1,71 @@
+1.  SELECT *
+ FROM EMP
+ WHERE EMPNO= (SELECT MGR
+               FROM EMP
+               WHERE ENAME IN 'SMITH');
+
+
+2.  SELECT * 
+ FROM EMP
+ WHERE EMPNO=(SELECT MGR
+              FROM EMP
+              WHERE EMPNO = (SELECT MGR 
+                             FROM EMP
+                             WHERE ENAME LIKE 'ADAMS'));
+
+3.  SELECT DNAME 
+ FROM DEPT
+ WHERE DEPTNO=(SELECT DEPTNO
+               FROM EMP
+               WHERE EMPNO=(SELECT MGR
+                            FROM EMP
+                            WHERE ENAME IN 'JONES'));
+
+4.  SELECT ENAME, SAL
+ FROM EMP
+ WHERE EMPNO=(SELECT MGR
+ FROM EMP
+ WHERE ENAME IN 'MILLER');
+
+5. SELECT LOC
+FROM DEPT
+WHERE DEPTNO=(SELECT DEPTNO
+             FROM EMP
+             WHERE EMPNO=(SELECT MGR
+                          FROM EMP
+                          WHERE ENAME IN ('SMITH')));
+
+6. SELECT ENAME
+ FROM EMP
+ WHERE MGR=(SELECT EMPNO
+ FROM EMP
+ WHERE ENAME IN ('BLAKE'));
+
+7.  SELECT COUNT(ENAME)
+ FROM EMP
+ WHERE MGR=(SELECT EMPNO
+ FROM EMP
+ WHERE ENAME IN ('KING'));
+
+
+8. SELECT * 
+ FROM EMP
+ WHERE MGR=(SELECT EMPNO
+ FROM EMP
+ WHERE ENAME IN 'JONES');
+
+9. SELECT ENAME
+FROM EMP 
+WHERE MGR= (SELECT EMPNO
+            FROM EMP 
+           WHERE EMPNO=(SELECT MGR
+                        FROM EMP
+                        WHERE ENAME IN 'BLAKE'));
+
+10.  SELECT COUNT(*)
+ FROM EMP 
+ WHERE MGR= (SELECT EMPNO
+             FROM EMP 
+            WHERE EMPNO=(SELECT MGR
+                         FROM EMP
+                         WHERE ENAME IN 'FORD'));
